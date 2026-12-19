@@ -1,0 +1,6 @@
+pydantic
+numpy
+pandas
+streamlit
+anthropic
+pytest
