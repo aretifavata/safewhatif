@@ -6,6 +6,7 @@ RAAS = {"sacubitril_valsartan", "enalapril", "ramipril", "losartan", "valsartan"
 K_RAISING = {"ibuprofen", "naproxen", "trimethoprim"}
 MAX_DOSE = {"spironolactone": 50.0}   # mg/day in HF (illustrative)
 BETA_BLOCKERS = {"bisoprolol", "metoprolol", "carvedilol"}
+CYP2D6_BB = {"metoprolol"}
 LOOPS = {"furosemide", "torasemide"}
 SGLT2 = {"dapagliflozin", "empagliflozin"}
 MAX_LAB_AGE_DAYS = 30
@@ -70,6 +71,15 @@ def check(p: Patient, s: Scenario) -> list[Flag]:
         if p.systolic_bp is not None and p.systolic_bp < 100:
             f.append(Flag(severity="warn", code="LOW_BP",
                           message=f"Systolic BP {p.systolic_bp} mmHg < 100; hypotension risk."))
+    # 4b. pharmacogenomics: CYP2D6 and metoprolol/carvedilol (illustrative; verify against CPIC/DPWG)
+    if drug in CYP2D6_BB and increases:
+        ph = p.pgx.get("CYP2D6", "").lower()
+        if "poor" in ph:
+            f.append(Flag(severity="warn", code="PGX_CYP2D6_POOR",
+                          message=f"CYP2D6 poor metabolizer: higher {drug} exposure expected; bradycardia/hypotension risk. Consider a slower titration."))
+        elif "ultra" in ph:
+            f.append(Flag(severity="warn", code="PGX_CYP2D6_ULTRARAPID",
+                          message=f"CYP2D6 ultrarapid metabolizer: lower {drug} exposure expected; response may be reduced."))
     # 5. loop diuretic increase: hypokalaemia
     if drug in LOOPS and increases and p.potassium < 3.8:
         f.append(Flag(severity="warn", code="HYPOKALAEMIA_RISK",

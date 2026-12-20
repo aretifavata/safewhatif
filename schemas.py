@@ -11,6 +11,7 @@ class Patient(BaseModel):
     heart_rate: Optional[int] = None        # bpm
     systolic_bp: Optional[int] = None       # mmHg
     meds: dict[str, float] = Field(default_factory=dict)  # drug -> daily dose mg
+    pgx: dict[str, str] = Field(default_factory=dict)     # gene -> phenotype, e.g. {"CYP2D6": "poor metabolizer"}
 
 class Scenario(BaseModel):
     """Structured what-if produced from the clinician's question."""

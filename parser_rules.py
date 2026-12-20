@@ -7,7 +7,7 @@ DRUGS = {  # synonym -> canonical name
     "bisoprolol": "bisoprolol", "furosemide": "furosemide", "frusemide": "furosemide",
     "dapagliflozin": "dapagliflozin", "sacubitril/valsartan": "sacubitril_valsartan",
     "sacubitril valsartan": "sacubitril_valsartan", "entresto": "sacubitril_valsartan",
-    "ibuprofen": "ibuprofen",
+    "ibuprofen": "ibuprofen", "metoprolol": "metoprolol", "carvedilol": "carvedilol",
 }
 NUM = r"(\d+(?:\.\d+)?)"
 

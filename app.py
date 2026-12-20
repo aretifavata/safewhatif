@@ -49,4 +49,8 @@ if scenario:
         st.line_chart(pd.DataFrame({"median": s["median"], "p10": s["p10"], "p90": s["p90"]}, index=s["days"]))
         st.metric(f"P(K > {s['k_limit']} mmol/L at day {s['days'][-1]})", f"{s['prob_k_above_limit']:.0%}")
         for a in s["assumptions"]: st.caption("• " + a)
+    with st.expander("How the system got here (workflow plan)", expanded=True):
+        icons = {"ok": "✅", "warn": "⚠️", "blocked": "🛑", "skipped": "⏭️"}
+        for w in r["workflow"]:
+            st.markdown(f"{icons[w['status']]} **{w['step']}**: {w['detail']}")
     with st.expander("Provenance log (audit trail)"): st.json(r["provenance"])
